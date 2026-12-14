@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Check, Plus, X } from "lucide-react";
+import { ArrowRight, Check, Plus, Sparkles, X } from "lucide-react";
 import { TAXONOMY, type CategoryKey } from "@/lib/taxonomy";
 
 export default function OnboardingPage() {
@@ -157,6 +157,21 @@ export default function OnboardingPage() {
           <p className="text-[var(--text-secondary)] mt-2">
             Tell DealBridge what you&apos;re interested in so we can match you with the right deals.
           </p>
+          <a
+            href="/onboarding/assistant"
+            className="mt-5 flex items-center gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/5 px-4 py-3 hover:bg-teal-500/10 transition-all"
+          >
+            <span className="icon-tile shrink-0">
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-semibold text-[var(--text-primary)]">Prefer to just talk it through?</span>
+              <span className="block text-sm text-[var(--text-secondary)]">
+                Our AI assistant asks the same questions in a quick chat and fills this in for you.
+              </span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-teal-400 shrink-0" />
+          </a>
         </div>
 
         {/* Step indicator */}
