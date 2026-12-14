@@ -74,14 +74,14 @@ export default function ValuePropTabs() {
   return (
     <>
       <div className="flex justify-center mb-12">
-        <div className="inline-flex rounded-xl p-1 bg-slate-800">
+        <div className="inline-flex rounded-full p-1 border border-[var(--border-subtle)] bg-[var(--surface-glass)]">
           <button
             onClick={() => setActiveTab("investor")}
             className={[
-              "px-6 py-3 rounded-lg text-sm font-semibold transition-all",
+              "px-6 py-2.5 rounded-full text-sm font-semibold transition-all",
               activeTab === "investor"
-                ? "bg-teal-500 text-white shadow-md"
-                : "text-slate-400 hover:text-slate-200",
+                ? "btn-primary py-2.5"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
             ].join(" ")}
           >
             For Investors
@@ -89,10 +89,10 @@ export default function ValuePropTabs() {
           <button
             onClick={() => setActiveTab("operator")}
             className={[
-              "px-6 py-3 rounded-lg text-sm font-semibold transition-all",
+              "px-6 py-2.5 rounded-full text-sm font-semibold transition-all",
               activeTab === "operator"
-                ? "bg-teal-500 text-white shadow-md"
-                : "text-slate-400 hover:text-slate-200",
+                ? "btn-primary py-2.5"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
             ].join(" ")}
           >
             For Operators
@@ -100,14 +100,14 @@ export default function ValuePropTabs() {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-5">
         {cards.map((card, i) => (
           <FadeIn key={`${activeTab}-${i}`} delay={i * 100}>
-            <div className="rounded-2xl p-8 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-all">
-              <div className="mb-5 text-teal-400">
-                <card.icon className="h-10 w-10" strokeWidth={1.5} />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-[var(--text-primary)]">
+            <div className="surface-card h-full p-7 transition-all">
+              <span className="icon-tile mb-5">
+                <card.icon className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <h3 className="text-xl font-medium mb-3 text-[var(--text-primary)]">
                 {card.title}
               </h3>
               <p className="text-[var(--text-secondary)] leading-relaxed">

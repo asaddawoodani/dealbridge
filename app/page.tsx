@@ -1,47 +1,56 @@
 import Link from "next/link";
-import { ShieldCheck, FileCheck, Lock, MessageSquare } from "lucide-react";
+import {
+  ShieldCheck,
+  FileCheck,
+  Lock,
+  MessageSquare,
+  Target,
+  LineChart,
+  ArrowRight,
+} from "lucide-react";
 import FadeIn from "@/components/landing/FadeIn";
 import ValuePropTabs from "@/components/landing/ValuePropTabs";
+import HowItWorks from "@/components/landing/HowItWorks";
+import WaveField from "@/components/landing/WaveField";
 
-const STEPS = [
-  {
-    step: "01",
-    title: "Create Your Profile",
-    description:
-      "Tell us your investment preferences — sectors, check size, timeline, and involvement level. Takes under 5 minutes.",
-  },
-  {
-    step: "02",
-    title: "Get Matched",
-    description:
-      "Our algorithm scores every deal against your profile and surfaces the best opportunities. New matches delivered to your dashboard.",
-  },
-  {
-    step: "03",
-    title: "Connect & Invest",
-    description:
-      "Request introductions, review documents, message operators directly, and commit funds — all within DealBridge.",
-  },
-];
-
-const TRUST_SIGNALS = [
-  { icon: ShieldCheck, label: "Verified Operators", desc: "Identity checks on every business" },
-  { icon: FileCheck, label: "KYC Compliance", desc: "Full investor verification process" },
-  { icon: Lock, label: "Escrow Protection", desc: "Funds secured via Stripe" },
-  { icon: MessageSquare, label: "Encrypted Messaging", desc: "Private investor-operator comms" },
+const PRINCIPLES = [
+  { icon: ShieldCheck, label: "Verified Operators", desc: "Every business passes identity checks and deal review before it is listed." },
+  { icon: FileCheck, label: "KYC Compliance", desc: "Investors complete full verification, so every counterparty is known." },
+  { icon: Lock, label: "Escrow Protection", desc: "Committed funds are held securely via Stripe until the deal closes." },
+  { icon: MessageSquare, label: "Private Messaging", desc: "Talk to operators directly, and stay anonymous until you accept an intro." },
+  { icon: Target, label: "Smart Matching", desc: "Deals are scored against your preferences, not dumped in a feed." },
+  { icon: LineChart, label: "Portfolio Tracking", desc: "Commitments, funding progress and documents live in one place." },
 ];
 
 function Divider() {
   return (
-    <div className="max-w-5xl mx-auto px-6">
-      <div
-        className="h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, var(--border), transparent)",
-        }}
-      />
+    <div className="max-w-6xl mx-auto px-6">
+      <div className="hairline" />
     </div>
+  );
+}
+
+function SectionHeader({
+  eyebrow,
+  title,
+  tint,
+  sub,
+}: {
+  eyebrow: string;
+  title: string;
+  tint?: string;
+  sub: string;
+}) {
+  return (
+    <FadeIn>
+      <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="eyebrow mb-4">{eyebrow}</div>
+        <h2 className="text-3xl md:text-5xl font-medium leading-[1.1] mb-5">
+          {title} {tint && <span className="text-tint">{tint}</span>}
+        </h2>
+        <p className="text-lg text-[var(--text-secondary)]">{sub}</p>
+      </div>
+    </FadeIn>
   );
 }
 
@@ -50,32 +59,19 @@ export default function Home() {
     <div className="text-[var(--text-primary)]">
       {/* ─── HERO ─── */}
       <section className="relative overflow-hidden">
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse, rgba(20,184,166,0.06) 0%, transparent 70%)",
-          }}
-        />
-
-        <div className="relative max-w-4xl mx-auto text-center px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+        <WaveField />
+        <div className="relative max-w-4xl mx-auto text-center px-6 pt-24 pb-20 md:pt-36 md:pb-28">
           <FadeIn>
-            <p className="inline-block text-sm font-medium px-4 py-1.5 rounded-full mb-8 text-teal-400 bg-teal-500/[0.08] border border-teal-500/20">
-              Private deal flow for qualified investors
+            <p className="eyebrow mb-6">
+              DealBridge · Private deal flow for qualified investors
             </p>
           </FadeIn>
 
           <FadeIn delay={150}>
-            <h1
-              className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-              style={{
-                fontFamily: "var(--font-instrument-serif), serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Access Private Deals
+            <h1 className="text-4xl md:text-6xl lg:text-[64px] font-bold leading-[1.04] tracking-[-0.035em] mb-6">
+              Access private deals.
               <br />
-              <span className="text-teal-400">Matched to You</span>
+              <span className="text-tint">Matched to you.</span>
             </h1>
           </FadeIn>
 
@@ -83,25 +79,25 @@ export default function Home() {
             <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed text-[var(--text-secondary)]">
               DealBridge connects qualified investors with vetted private
               businesses. Smart matching, verified operators, and
-              escrow-protected payments — all in one platform.
+              escrow-protected payments, all in one platform.
             </p>
           </FadeIn>
 
           <FadeIn delay={450}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/auth/signup?role=investor"
-                className="px-8 py-4 rounded-xl text-base font-semibold text-white hover:scale-105 hover:[background-color:var(--accent-hover)] transition-all"
-                style={{ backgroundColor: 'var(--accent)' }}
-              >
-                Join as Investor →
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/auth/signup?role=investor" className="btn-primary">
+                Join as Investor <ArrowRight className="arrow h-4 w-4" />
               </Link>
-              <Link
-                href="/auth/signup?role=operator"
-                className="px-8 py-4 rounded-xl text-base font-semibold border border-[var(--border-hover)] text-[var(--text-primary)] bg-[var(--bg-elevated)]/50 hover:border-[var(--text-muted)] transition-all hover:scale-105"
-              >
+              <Link href="/auth/signup?role=operator" className="btn-secondary">
                 List Your Deal
               </Link>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={600}>
+            <div className="mt-16 flex flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-[var(--text-muted)]">
+              SCROLL
+              <span className="h-8 w-px bg-gradient-to-b from-[var(--accent-tint)] to-transparent" />
             </div>
           </FadeIn>
         </div>
@@ -110,19 +106,13 @@ export default function Home() {
       <Divider />
 
       {/* ─── VALUE PROPS ─── */}
-      <section className="max-w-5xl mx-auto px-6 py-20 md:py-28">
-        <FadeIn>
-          <h2
-            className="text-3xl md:text-4xl font-bold text-center mb-4"
-            style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-          >
-            Built for Both Sides
-          </h2>
-          <p className="text-center mb-12 text-[var(--text-muted)]">
-            Whether you&apos;re investing or raising — DealBridge works for you.
-          </p>
-        </FadeIn>
-
+      <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <SectionHeader
+          eyebrow="Two-sided"
+          title="Built for"
+          tint="both sides."
+          sub="Whether you're investing or raising, DealBridge works for you."
+        />
         <FadeIn delay={100}>
           <ValuePropTabs />
         </FadeIn>
@@ -130,35 +120,24 @@ export default function Home() {
 
       <Divider />
 
-      {/* ─── HOW IT WORKS ─── */}
-      <section className="max-w-5xl mx-auto px-6 py-20 md:py-28">
-        <FadeIn>
-          <h2
-            className="text-3xl md:text-4xl font-bold text-center mb-4"
-            style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-          >
-            How It Works
-          </h2>
-          <p className="text-center mb-16 text-[var(--text-muted)]">
-            From profile to portfolio in three steps.
-          </p>
-        </FadeIn>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {STEPS.map((item, i) => (
-            <FadeIn key={item.step} delay={i * 150}>
-              <div className="rounded-2xl p-8 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-all">
-                <span
-                  className="text-5xl font-bold text-teal-400/15"
-                  style={{
-                    fontFamily: "var(--font-instrument-serif), serif",
-                  }}
-                >
-                  {item.step}
+      {/* ─── PRINCIPLES / TRUST ─── */}
+      <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <SectionHeader
+          eyebrow="Principles"
+          title="Invest with"
+          tint="confidence."
+          sub="Security and transparency at every step of the deal."
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PRINCIPLES.map((item, i) => (
+            <FadeIn key={item.label} delay={i * 80}>
+              <div className="surface-card h-full p-6 transition-all">
+                <span className="icon-tile mb-5">
+                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
                 </span>
-                <h3 className="text-xl font-bold mt-4 mb-3">{item.title}</h3>
+                <h3 className="text-xl font-medium mb-2">{item.label}</h3>
                 <p className="text-[var(--text-secondary)] leading-relaxed">
-                  {item.description}
+                  {item.desc}
                 </p>
               </div>
             </FadeIn>
@@ -168,70 +147,40 @@ export default function Home() {
 
       <Divider />
 
-      {/* ─── TRUST SIGNALS ─── */}
-      <section className="max-w-5xl mx-auto px-6 py-20 md:py-28">
-        <FadeIn>
-          <h2
-            className="text-3xl md:text-4xl font-bold text-center mb-4"
-            style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-          >
-            Invest with Confidence
-          </h2>
-          <p className="text-center mb-16 text-[var(--text-muted)]">
-            Security and transparency at every step.
-          </p>
+      {/* ─── HOW IT WORKS ─── */}
+      <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
+        <SectionHeader
+          eyebrow="How it works"
+          title="Profile to portfolio,"
+          tint="in three steps."
+          sub="Matching, introductions and commitments run on the same record, so nothing gets lost between steps."
+        />
+        <FadeIn delay={100}>
+          <HowItWorks />
         </FadeIn>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TRUST_SIGNALS.map((item, i) => (
-            <FadeIn key={item.label} delay={i * 100}>
-              <div className="text-center rounded-2xl p-6 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-all">
-                <div className="flex justify-center mb-3 text-teal-400">
-                  <item.icon className="h-8 w-8" strokeWidth={1.5} />
-                </div>
-                <h4 className="font-bold mb-1">{item.label}</h4>
-                <p className="text-sm text-[var(--text-muted)]">{item.desc}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
       </section>
+
+      <Divider />
 
       {/* ─── FINAL CTA ─── */}
       <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, transparent, rgba(20,184,166,0.04), transparent)",
-          }}
-        />
-        <div className="relative max-w-3xl mx-auto text-center px-6 py-20 md:py-28">
+        <WaveField className="opacity-60" />
+        <div className="relative max-w-3xl mx-auto text-center px-6 py-24 md:py-32">
           <FadeIn>
-            <h2
-              className="text-3xl md:text-5xl font-bold mb-6"
-              style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-            >
-              Ready to Find Your Next
+            <h2 className="text-3xl md:text-5xl font-medium leading-[1.1] mb-6">
+              Ready to find your next
               <br />
-              <span className="text-teal-400">Investment?</span>
+              <span className="text-tint">investment?</span>
             </h2>
             <p className="text-lg mb-10 text-[var(--text-secondary)]">
               Join DealBridge today and get access to vetted private deals
               matched to your investment preferences.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/auth/signup"
-                className="px-8 py-4 rounded-xl text-base font-semibold text-white hover:scale-105 hover:[background-color:var(--accent-hover)] transition-all"
-                style={{ backgroundColor: 'var(--accent)' }}
-              >
-                Get Started →
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/auth/signup" className="btn-primary">
+                Get Started <ArrowRight className="arrow h-4 w-4" />
               </Link>
-              <Link
-                href="/deals"
-                className="px-8 py-4 rounded-xl text-base font-semibold border border-[var(--border-hover)] text-[var(--text-primary)] bg-[var(--bg-elevated)]/50 hover:border-[var(--text-muted)] transition-all hover:scale-105"
-              >
+              <Link href="/deals" className="btn-secondary">
                 Browse Deals
               </Link>
             </div>

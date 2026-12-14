@@ -79,15 +79,15 @@ export default async function Navbar() {
   const links = getLinks(role, verificationStatus);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg-page)]/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/75 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl flex items-center justify-between px-6 h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <div className="h-9 w-9 rounded-full border border-teal-500/30 bg-teal-500/10 flex items-center justify-center">
+          <div className="h-9 w-9 rounded-xl border border-[var(--border-accent)] bg-teal-500/10 flex items-center justify-center">
             <Image src="/logo.svg" alt="DealBridge" width={22} height={22} priority />
           </div>
           <span className="text-lg font-bold tracking-tight font-[family-name:var(--font-heading)]">
-            Deal<span className="text-teal-400">Bridge</span>
+            Deal<span className="text-tint font-medium">Bridge</span>
           </span>
           <span className="hidden md:inline text-[10px] font-semibold uppercase tracking-wider bg-teal-500/15 text-teal-400 border border-teal-500/30 px-1.5 py-0.5 rounded-full">
             Beta
@@ -104,7 +104,7 @@ export default async function Navbar() {
                 "px-4 py-2 rounded-lg text-sm font-medium transition-all",
                 l.highlight
                   ? "text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]",
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
               ].join(" ")}
             >
               {l.label}
@@ -138,7 +138,7 @@ export default async function Navbar() {
               </Link>
               <Link
                 href="/auth/signup"
-                className="rounded-xl bg-teal-500 text-white px-4 py-2 text-sm font-semibold hover:bg-teal-600 transition-all hidden md:block"
+                className="btn-primary py-2 px-4 hidden md:inline-flex"
               >
                 Get Started
               </Link>

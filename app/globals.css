@@ -3,13 +3,23 @@
 :root {
   color-scheme: dark;
 
-  --bg-page: #0B1120;
-  --bg-card: #111827;
-  --bg-elevated: #1E293B;
-  --bg-input: #0F172A;
+  --bg-page: #050A12;
+  --bg-card: #0C1420;
+  --bg-elevated: #132030;
+  --bg-input: #0A111C;
 
-  --border: #1E293B;
-  --border-hover: #334155;
+  --border: #172334;
+  --border-hover: #2A3A4F;
+
+  /* Swish-inspired surfaces */
+  --surface-glass: rgb(16 30 44 / 0.7);
+  --border-subtle: rgb(255 255 255 / 0.09);
+  --border-accent: rgb(20 184 166 / 0.35);
+  --accent-tint: #5EEAD4;
+  --grad-from: #0F766E;
+  --grad-to: #0D9488;
+  --grad-glow: rgb(20 184 166 / 0.45);
+  --wave-stroke: rgb(45 212 191 / 0.75);
 
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
@@ -44,6 +54,20 @@
   --border: #E2E8F0;
   --border-hover: #CBD5E1;
 
+  --surface-glass: rgb(255 255 255 / 0.8);
+  --border-subtle: rgb(15 23 42 / 0.09);
+  --border-accent: rgb(13 148 136 / 0.35);
+  --accent-tint: #0F766E;
+  --grad-from: #115E59;
+  --grad-to: #0F766E;
+  --grad-glow: rgb(13 148 136 / 0.35);
+  --wave-stroke: rgb(13 148 136 / 0.35);
+
+  /* Fix: white text on teal-500/600 buttons was unreadable in light mode.
+     Darken the teal scale used for solid fills so white text passes contrast. */
+  --color-teal-500: #0F766E;
+  --color-teal-600: #115E59;
+
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #94A3B8;
@@ -69,7 +93,7 @@
 @theme inline {
   --color-background: var(--bg-page);
   --color-foreground: var(--text-primary);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-inter);
   --font-body: var(--font-inter);
 }
 
@@ -81,6 +105,84 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* ─── Swish-inspired building blocks ─── */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    background-image: linear-gradient(150deg, var(--grad-from), var(--grad-to));
+    box-shadow: 0 12px 30px -12px var(--grad-glow), inset 0 1px 0 0 rgb(255 255 255 / 0.18);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 16px 36px -12px var(--grad-glow), inset 0 1px 0 0 rgb(255 255 255 / 0.22);
+  }
+  .btn-primary .arrow { transition: transform 0.2s ease; }
+  .btn-primary:hover .arrow { transform: translateX(3px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    border-color: var(--border-accent);
+    background: rgb(20 184 166 / 0.06);
+  }
+
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-tint);
+  }
+
+  .text-tint { color: var(--accent-tint); }
+
+  .surface-card {
+    border-radius: 1rem;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
+  }
+  .surface-card:hover { border-color: var(--border-accent); }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 0.625rem;
+    color: var(--accent-tint);
+    background: rgb(20 184 166 / 0.1);
+    border: 1px solid var(--border-accent);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  }
 }
 
 /* Smooth transitions on interactive elements */
