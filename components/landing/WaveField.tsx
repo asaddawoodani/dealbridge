@@ -52,6 +52,11 @@ export default function WaveField({ className = "" }: { className?: string }) {
         {PATHS.map((d, i) => (
           <path
             key={i}
+            className="wavefield-strand"
+            style={{
+              animationDuration: `${7 + (i % 5) * 1.6}s`,
+              animationDelay: `${-(i * 0.45).toFixed(2)}s`,
+            }}
             d={d}
             fill="none"
             stroke="url(#wf-stroke)"
@@ -65,9 +70,18 @@ export default function WaveField({ className = "" }: { className?: string }) {
           from { transform: translateX(0); }
           to { transform: translateX(-25%); }
         }
+        @keyframes wavefield-bob {
+          0%, 100% { transform: translateY(-28px); }
+          50% { transform: translateY(28px); }
+        }
         .wavefield { animation: wavefield-drift 60s ease-in-out infinite alternate; }
+        .wavefield-strand {
+          animation-name: wavefield-bob;
+          animation-timing-function: ease-in-out;
+          animation-iteration-count: infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .wavefield { animation: none; }
+          .wavefield, .wavefield-strand { animation: none; }
         }
       `}</style>
     </div>
